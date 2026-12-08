@@ -180,6 +180,11 @@ class Restapi
 				break;
 
 			case 'openid':	// own OpenID Connect / OAuth server
+				// no client-id configured (eg. config saved without setting up OpenID) --> stay quiet like no user consent
+				if (empty($this->data['oauth_client_id']))
+				{
+					throw new Exception\LoginFailure('No OpenID client-id configured!', 999);
+				}
 				$tokenFactory = new Token();
 				if (!($token = $tokenFactory->accessToken($this->data['oauth_client_id'],
 					// do NOT require a refresh token / user conset as we regard rocketchat as internal app

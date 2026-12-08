@@ -39,6 +39,7 @@ installation finished	rocketchat	de	Installation beendet
 loading rocket.chat ...	rocketchat	de	Rocket.Chat wird geladen ...
 logging you into rocket.chat ...	rocketchat	de	Einloggen in Rocket.Chat ...
 my account	rocketchat	de	Mein Konto
+oauth client-id is required for openid authentication!	rocketchat	de	Für die OpenID-Authentifizierung ist die OAuth Client-ID erforderlich!
 offline	common	de	Abgemeldet
 online	common	de	Angemeldet
 only necessary for on-premis installations	rocketchat	de	Nur notwendig für Eigeninstallationen

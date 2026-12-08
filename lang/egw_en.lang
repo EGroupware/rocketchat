@@ -39,6 +39,7 @@ installation finished	rocketchat	en	Installation finished
 loading rocket.chat ...	rocketchat	en	Loading Rocket.Chat ...
 logging you into rocket.chat ...	rocketchat	en	Logging you into Rocket.Chat ...
 my account	rocketchat	en	My Account
+oauth client-id is required for openid authentication!	rocketchat	en	OAuth Client-ID is required for OpenID authentication!
 offline	common	en	Offline
 online	common	en	Online
 only necessary for on-premis installations	rocketchat	en	Only necessary for on-premises installations

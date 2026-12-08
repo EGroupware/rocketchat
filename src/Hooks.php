@@ -211,7 +211,7 @@ class Hooks
 					$api->login($GLOBALS['egw_info']['user']['account_lid'], base64_decode(Api\Cache::getSession('phpgwapi', 'password')));
 					return true;
 				}
-				catch (\Exception $ex) {
+				catch (\Throwable $ex) {
 					// openid client not (yet) authorized / not configured for this user --> not an error, stay quiet
 					if (!($ex instanceof Exception\LoginFailure) || $ex->getCode() !== 999)
 					{
@@ -417,6 +417,14 @@ class Hooks
 			return;
 		}
 
+		// openid authentication needs the client-id, otherwise no user can log in to Rocket.Chat
+		if (($data['authentication'] ?? 'openid') === 'openid' && empty($data['oauth_client_id']))
+		{
+			$error = lang('OAuth Client-ID is required for OpenID authentication!');
+			Api\Etemplate::set_validation_error('oauth_client_id', $error, 'newsettings');
+			return $GLOBALS['config_error'] = $error;
+		}
+
 		try {
 			$api = new Restapi([
 				'api_path' => $data['server_url'].Restapi::API_URL,
@@ -483,7 +491,7 @@ class Hooks
 					$api->login($GLOBALS['egw_info']['user']['account_lid'], base64_decode(Api\Cache::getSession('phpgwapi', 'password')));
 					return true;
 				}
-				catch (\Exception $ex) {
+				catch (\Throwable $ex) {
 					// openid client not (yet) authorized / not configured for this user --> not an error, stay quiet
 					if (!($ex instanceof Exception\LoginFailure) || $ex->getCode() !== 999)
 					{
@@ -516,7 +524,7 @@ class Hooks
 				'title' =>  lang($title),
 				'body' => ''
 			];
-		} catch (\Exception $ex) {
+		} catch (\Throwable $ex) {
 			error_log(__METHOD__.'()'.$ex->getMessage());
 		}
 		return [];
@@ -539,7 +547,7 @@ class Hooks
 				$api->login($GLOBALS['egw_info']['user']['account_lid'], '');
 				return true;
 			}
-			catch (\Exception $ex) {
+			catch (\Throwable $ex) {
 				// openid client not (yet) authorized / not configured for this user --> not an error, stay quiet
 				if (!($ex instanceof Exception\LoginFailure) || $ex->getCode() !== 999)
 				{
